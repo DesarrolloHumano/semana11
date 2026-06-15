@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>El Caso de Sofía 🌟</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width:100%; height:100%; overflow:hidden; font-family:'Nunito',sans-serif; }
+
+  #app {
+    width:100vw; height:100vh; position:relative; overflow:hidden;
+    background: linear-gradient(180deg, #0D47A1 0%, #1976D2 45%, #42A5F5 75%, #81D4FA 100%);
+  }
+
+  /* --- CLOUDS --- */
+  .cloud { position:absolute; background:rgba(255,255,255,.82); border-radius:50px; animation:floatCloud linear infinite; }
+  .cloud::before,.cloud::after { content:''; position:absolute; background:rgba(255,255,255,.82); border-radius:50%; }
+  .cloud-1{width:120px;height:40px;top:8%;animation-duration:28s;animation-delay:-4s}
+  .cloud-1::before{width:58px;height:58px;top:-28px;left:14px}
+  .cloud-1::after{width:38px;height:38px;top:-18px;left:50px}
+  .cloud-2{width:80px;height:28px;top:16%;animation-duration:38s;animation-delay:-18s;opacity:.65}
+  .cloud-2::before{width:40px;height:40px;top:-20px;left:10px}
+  .cloud-2::after{width:26px;height:26px;top:-12px;left:36px}
+  .cloud-3{width:100px;height:34px;top:5%;animation-duration:33s;animation-delay:-26s;opacity:.55}
+  .cloud-3::before{width:48px;height:48px;top:-24px;left:12px}
+  .cloud-3::after{width:32px;height:32px;top:-16px;left:44px}
+  @keyframes floatCloud{from{transform:translateX(-220px)}to{transform:translateX(calc(100vw + 220px))}}
+
+  /* --- STARS --- */
+  .star{position:absolute;background:#FFD54F;border-radius:50%;animation:twinkle 2s ease-in-out infinite;opacity:0;}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+
+  /* --- FLOATERS --- */
+  .floater{position:absolute;animation:floatUp linear infinite;pointer-events:none;z-index:1;opacity:.65;}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:.65}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+  /* --- RAINBOW --- */
+  .rainbow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:200vw;height:100vw;border-radius:50% 50% 0 0;border:26px solid transparent;border-top:26px solid rgba(255,100,100,.13);box-shadow:0 0 0 18px rgba(255,165,0,.09),0 0 0 36px rgba(255,255,0,.07),0 0 0 54px rgba(100,255,100,.07),0 0 0 72px rgba(100,100,255,.07);pointer-events:none;z-index:0;}
+
+  /* --- PROGRESS BAR --- */
+  #progress-bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,#FFD54F,#FF7043,#F06292);border-radius:0 3px 3px 0;transition:width .4s ease;z-index:200;box-shadow:0 0 10px rgba(255,213,79,.6);}
+
+  /* --- COUNTER --- */
+  #slide-counter{position:fixed;top:clamp(10px,2vw,18px);right:clamp(12px,2.5vw,24px);font-family:'Fredoka One',cursive;font-size:clamp(.8rem,1.8vw,1rem);color:rgba(255,255,255,.85);background:rgba(0,0,0,.2);border-radius:20px;padding:4px 14px;z-index:100;backdrop-filter:blur(8px);}
+
+  /* --- SLIDES --- */
+  #slides-wrapper{position:absolute;inset:0;z-index:2;}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.5vw,28px) clamp(12px,3vw,40px);opacity:0;pointer-events:none;transform:translateY(28px) scale(.95);transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);}
+  .slide.active{opacity:1;pointer-events:all;transform:translateY(0) scale(1);}
+
+  /* --- CARD --- */
+  .card{background:rgba(255,255,255,.96);border-radius:clamp(16px,3vw,26px);padding:clamp(14px,2.5vw,28px) clamp(16px,3vw,34px);box-shadow:0 8px 40px rgba(0,0,0,.18);width:100%;max-width:min(780px,96vw);}
+
+  /* --- TITLE SLIDE --- */
+  .big-emoji{font-size:clamp(3.5rem,10vw,7rem);display:block;text-align:center;animation:popBounce .9s .1s both;}
+  .big-title{font-family:'Fredoka One',cursive;font-size:clamp(2.2rem,7vw,5rem);color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.3),0 0 60px rgba(255,213,79,.5);text-align:center;line-height:1.1;animation:bounceIn .8s both;margin-bottom:clamp(6px,1.2vw,12px);}
+  .subtitle{font-size:clamp(.95rem,2.3vw,1.4rem);color:rgba(255,255,255,.9);text-align:center;font-weight:800;margin-bottom:clamp(10px,2vw,20px);animation:fadeUp .8s .35s both;}
+  .start-btn{font-family:'Fredoka One',cursive;font-size:clamp(1.1rem,2.5vw,1.6rem);background:linear-gradient(135deg,#FFD54F,#FF7043);color:#1A237E;border:none;border-radius:50px;padding:clamp(10px,1.5vw,16px) clamp(28px,5vw,56px);cursor:pointer;box-shadow:0 6px 24px rgba(255,112,67,.4);transition:transform .2s,box-shadow .2s;animation:fadeUp .8s .6s both;margin-top:clamp(8px,1.5vw,16px);}
+  .start-btn:hover{transform:scale(1.08) translateY(-3px);box-shadow:0 10px 32px rgba(255,112,67,.5);}
+
+  /* --- QUESTION SCREEN --- */
+  .q-wrapper{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.5vw,24px);width:100%;max-width:min(780px,96vw);}
+  .q-badge{font-family:'Fredoka One',cursive;font-size:clamp(.85rem,2vw,1.1rem);border-radius:30px;padding:5px 20px;background:#E1BEE7;color:#6A1B9A;font-weight:900;display:inline-block;}
+  .q-box{background:linear-gradient(135deg,#F3E5F5,#EDE7F6);border:3px solid #CE93D8;border-radius:clamp(16px,3vw,24px);padding:clamp(16px,3vw,30px);text-align:center;width:100%;box-shadow:0 6px 28px rgba(124,77,255,.15);}
+  .q-icon{font-size:clamp(2.5rem,7vw,4.5rem);display:block;margin-bottom:10px;}
+  .q-text{font-family:'Fredoka One',cursive;font-size:clamp(1.1rem,3vw,1.8rem);color:#4A148C;line-height:1.35;}
+  .q-sub{font-size:clamp(.8rem,1.8vw,.98rem);color:#6A1B9A;margin-top:8px;font-weight:700;}
+  .reveal-btn{font-family:'Fredoka One',cursive;font-size:clamp(1rem,2.3vw,1.4rem);background:linear-gradient(135deg,#7C4DFF,#651FFF);color:#fff;border:none;border-radius:50px;padding:clamp(10px,1.5vw,15px) clamp(24px,4vw,48px);cursor:pointer;box-shadow:0 5px 20px rgba(124,77,255,.4);transition:transform .2s,box-shadow .2s;}
+  .reveal-btn:hover{transform:scale(1.07) translateY(-2px);box-shadow:0 8px 28px rgba(124,77,255,.55);}
+
+  /* --- ANSWER SCREEN --- */
+  .a-wrapper{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vw,18px);width:100%;max-width:min(820px,97vw);}
+  .a-badge{font-family:'Fredoka One',cursive;font-size:clamp(.85rem,2vw,1.1rem);border-radius:30px;padding:5px 20px;background:#C8E6C9;color:#1B5E20;font-weight:900;display:inline-block;}
+  .a-content{background:rgba(255,255,255,.97);border-radius:clamp(14px,2.5vw,22px);padding:clamp(14px,2.5vw,26px);box-shadow:0 6px 30px rgba(0,0,0,.15);width:100%;animation:popIn .4s both;}
+
+  /* --- TITLE inside answer --- */
+  .a-title{font-family:'Fredoka One',cursive;font-size:clamp(1.1rem,3vw,1.7rem);color:#1A237E;margin-bottom:clamp(8px,1.5vw,14px);}
+
+  /* --- FACTORS GRID --- */
+  .factors-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);}
+  @media(max-width:520px){.factors-grid{grid-template-columns:1fr;}}
+  .factor{border-radius:clamp(12px,2vw,18px);padding:clamp(10px,1.8vw,18px);animation:slideUp .4s both;}
+  .factor:nth-child(1){animation-delay:.05s}
+  .factor:nth-child(2){animation-delay:.12s}
+  .factor-bio{background:#E8F5E9;border:3px solid #A5D6A7;}
+  .factor-amb{background:#E3F2FD;border:3px solid #90CAF9;}
+  .factor-icon{font-size:clamp(1.6rem,4vw,2.4rem);display:block;margin-bottom:5px;}
+  .factor-title{font-family:'Fredoka One',cursive;font-size:clamp(.9rem,2.2vw,1.2rem);color:#1A237E;margin-bottom:5px;}
+  .factor-desc{font-size:clamp(.74rem,1.6vw,.88rem);color:#37474F;line-height:1.5;}
+
+  /* --- IMPACT PILLS --- */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:clamp(8px,1.5vw,14px);}
+  .pill{border-radius:30px;padding:clamp(6px,1.2vw,10px) clamp(12px,2.2vw,20px);font-size:clamp(.74rem,1.7vw,.92rem);font-weight:800;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.15);animation:popIn .4s both;}
+  .pill:nth-child(1){background:linear-gradient(135deg,#7C4DFF,#651FFF);animation-delay:.05s}
+  .pill:nth-child(2){background:linear-gradient(135deg,#F06292,#E91E63);animation-delay:.10s}
+  .pill:nth-child(3){background:linear-gradient(135deg,#FF7043,#E64A19);animation-delay:.15s}
+  .pill:nth-child(4){background:linear-gradient(135deg,#1976D2,#0D47A1);animation-delay:.20s}
+  .pill:nth-child(5){background:linear-gradient(135deg,#4CAF50,#2E7D32);animation-delay:.25s}
+
+  /* --- STRATEGIES --- */
+  .strat-list{display:flex;flex-direction:column;gap:clamp(7px,1.3vw,12px);}
+  .strat{display:flex;align-items:flex-start;gap:clamp(8px,1.3vw,14px);background:#FFF8E1;border-radius:clamp(10px,2vw,16px);padding:clamp(10px,1.5vw,15px);border-left:5px solid #FFB300;animation:slideUp .4s both;}
+  .strat:nth-child(1){animation-delay:.05s}
+  .strat:nth-child(2){animation-delay:.12s}
+  .strat:nth-child(3){animation-delay:.19s}
+  .strat-num{font-family:'Fredoka One',cursive;font-size:clamp(1.3rem,3vw,1.9rem);color:#FF8F00;min-width:clamp(26px,3.5vw,38px);line-height:1;}
+  .strat strong{font-size:clamp(.8rem,1.8vw,.97rem);color:#1A237E;display:block;margin-bottom:3px;}
+  .strat p{font-size:clamp(.72rem,1.5vw,.86rem);color:#546E7A;line-height:1.45;}
+
+  /* --- PHASES --- */
+  .phases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.5vw,14px);width:100%;max-width:min(860px,97vw);}
+  @media(max-width:520px){.phases-grid{grid-template-columns:1fr;}}
+  .phase{border-radius:clamp(12px,2vw,20px);padding:clamp(12px,1.8vw,20px);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.12);animation:popIn .4s both;}
+  .phase:nth-child(1){background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border:3px solid #90CAF9;animation-delay:.05s}
+  .phase:nth-child(2){background:linear-gradient(135deg,#F3E5F5,#E1BEE7);border:3px solid #CE93D8;animation-delay:.12s}
+  .phase:nth-child(3){background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:3px solid #A5D6A7;animation-delay:.19s}
+  .phase-num{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,4vw,2.4rem);display:block;margin-bottom:4px;}
+  .phase:nth-child(1) .phase-num{color:#1565C0}
+  .phase:nth-child(2) .phase-num{color:#6A1B9A}
+  .phase:nth-child(3) .phase-num{color:#2E7D32}
+  .phase-title{font-family:'Fredoka One',cursive;font-size:clamp(.85rem,2vw,1.1rem);color:#1A237E;margin-bottom:4px;}
+  .phase-time{font-size:clamp(.7rem,1.4vw,.82rem);font-weight:800;color:#546E7A;background:rgba(255,255,255,.7);border-radius:20px;padding:2px 10px;display:inline-block;margin-bottom:6px;}
+  .phase-desc{font-size:clamp(.7rem,1.4vw,.82rem);color:#37474F;line-height:1.45;}
+
+  /* --- CONCLUSION --- */
+  .conclusion{background:linear-gradient(135deg,#1A237E,#283593);color:#fff;border-radius:clamp(16px,3vw,26px);padding:clamp(16px,3vw,32px);text-align:center;max-width:min(740px,96vw);box-shadow:0 8px 40px rgba(0,0,0,.3);}
+  .conclusion h2{font-family:'Fredoka One',cursive;font-size:clamp(1.4rem,4vw,2.4rem);color:#FFD54F;margin-bottom:clamp(8px,1.5vw,14px);}
+  .conclusion p{font-size:clamp(.8rem,1.9vw,1rem);line-height:1.6;color:rgba(255,255,255,.92);margin-bottom:clamp(8px,1.5vw,14px);}
+  .c-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;}
+  .c-tag{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:30px;padding:4px 14px;font-size:clamp(.72rem,1.5vw,.88rem);font-weight:700;color:#fff;}
+
+  /* --- NAV --- */
+  #nav{position:fixed;bottom:clamp(12px,3vw,26px);left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:clamp(8px,1.5vw,16px);background:rgba(255,255,255,.18);backdrop-filter:blur(12px);border-radius:60px;padding:clamp(6px,1.2vw,11px) clamp(12px,2.5vw,22px);border:2px solid rgba(255,255,255,.3);box-shadow:0 4px 24px rgba(0,0,0,.2);}
+  .nav-btn{font-family:'Fredoka One',cursive;font-size:clamp(.82rem,1.9vw,1.05rem);background:rgba(255,255,255,.9);color:#1A237E;border:none;border-radius:40px;padding:clamp(5px,1vw,9px) clamp(14px,2.5vw,24px);cursor:pointer;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.1);font-weight:900;}
+  .nav-btn:hover{transform:scale(1.07);background:#fff;}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+  .nav-btn.primary{background:linear-gradient(135deg,#FFD54F,#FF7043);color:#1A237E;}
+  .dots{display:flex;gap:6px;align-items:center;}
+  .dot{width:clamp(7px,1.2vw,10px);height:clamp(7px,1.2vw,10px);border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;border:none;transition:all .3s;padding:0;}
+  .dot.active{background:#FFD54F;transform:scale(1.4);}
+
+  /* --- KEYFRAMES --- */
+  @keyframes bounceIn{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.08)}80%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popBounce{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  @keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="rainbow"></div>
+  <div class="cloud cloud-1" style="left:-220px"></div>
+  <div class="cloud cloud-2" style="left:-160px"></div>
+  <div class="cloud cloud-3" style="left:-110px"></div>
+
+  <div id="progress-bar" style="width:0%"></div>
+  <div id="slide-counter">1 / 10</div>
+
+  <!-- ===== SLIDE 1: PORTADA ===== -->
+  <div class="slide active" id="slide-1">
+    <span class="big-emoji">👧🌟</span>
+    <div class="big-title">El Caso de Sofía</div>
+    <div class="subtitle">Biología + Entorno = Aprendizaje ✨</div>
+    <button class="start-btn" onclick="goTo(1)">¡Empezamos! 🚀</button>
+  </div>
+
+  <!-- ===== SLIDE 2: PREGUNTA 1 ===== -->
+  <div class="slide" id="slide-2">
+    <div class="q-wrapper">
+      <span class="q-badge">❓ Pregunta 1 de 4</span>
+      <div class="q-box">
+        <span class="q-icon">👧</span>
+        <div class="q-text">¿Quién es Sofía y qué observa su profesora?</div>
+        <div class="q-sub">Reflexiona antes de ver la respuesta 🤔</div>
+      </div>
+      <button class="reveal-btn" onclick="goTo(2)">Ver respuesta 👀</button>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 3: RESPUESTA 1 ===== -->
+  <div class="slide" id="slide-3">
+    <div class="a-wrapper">
+      <span class="a-badge">✅ Respuesta 1</span>
+      <div class="a-content">
+        <div class="a-title">👧 Sofía — 8 años, 2.° grado</div>
+        <div style="display:flex;align-items:flex-start;gap:clamp(10px,2vw,20px);flex-wrap:wrap;">
+          <div style="font-size:clamp(2.5rem,7vw,4.5rem);">📚</div>
+          <div>
+            <p style="font-size:clamp(.8rem,1.8vw,.97rem);color:#37474F;line-height:1.6;margin-bottom:7px;">⭐ Sus profesoras la describen como una niña <strong style="color:#1A237E">brillante</strong> con mucho potencial.</p>
+            <p style="font-size:clamp(.8rem,1.8vw,.97rem);color:#37474F;line-height:1.6;margin-bottom:7px;">😕 Pero está <strong style="color:#E53935">distraída</strong> y responde de forma <strong style="color:#E53935">inconsistente</strong>, como si le faltara parte de la información.</p>
+            <p style="font-size:clamp(.8rem,1.8vw,.97rem);color:#37474F;line-height:1.6;">🔍 Aún <strong style="color:#1A237E">no tiene diagnóstico</strong>. La profesora nota algo, pero no sabe qué es.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 4: PREGUNTA 2 ===== -->
+  <div class="slide" id="slide-4">
+    <div class="q-wrapper">
+      <span class="q-badge">❓ Pregunta 2 de 4</span>
+      <div class="q-box">
+        <span class="q-icon">🧬🏠</span>
+        <div class="q-text">¿Cuáles son los dos factores que afectan a Sofía?</div>
+        <div class="q-sub">¿Biológico? ¿Ambiental? ¿Los dos? 🤔</div>
+      </div>
+      <button class="reveal-btn" onclick="goTo(4)">Ver respuesta 👀</button>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 5: RESPUESTA 2 ===== -->
+  <div class="slide" id="slide-5">
+    <div class="a-wrapper" style="max-width:min(860px,97vw)">
+      <span class="a-badge">✅ Respuesta 2 — Los 2 Factores</span>
+      <div class="factors-grid" style="width:100%;">
+        <div class="factor factor-bio">
+          <span class="factor-icon">🧬</span>
+          <div class="factor-title">Factor Biológico / Hereditario</div>
+          <p class="factor-desc">Su familia tiene historial de <strong>pérdida auditiva neurosensorial</strong> leve y progresiva.<br><br>
+          👂 Le cuesta distinguir sonidos de alta frecuencia: <em>s, f, t</em>.<br>
+          🔇 Su audición empeora mucho con <strong>ruido de fondo</strong>.</p>
+        </div>
+        <div class="factor factor-amb">
+          <span class="factor-icon">🏠</span>
+          <div class="factor-title">Factor Ambiental / Contextual</div>
+          <p class="factor-desc">Sus padres trabajan en <strong>turnos nocturnos</strong>, generando:<br><br>
+          🔊 <strong>Ruido constante</strong> en casa durante el día.<br>
+          😴 <strong>Horarios de sueño irregulares</strong> que reducen su concentración en clase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 6: PREGUNTA 3 ===== -->
+  <div class="slide" id="slide-6">
+    <div class="q-wrapper">
+      <span class="q-badge">❓ Pregunta 3 de 4</span>
+      <div class="q-box">
+        <span class="q-icon">⚡</span>
+        <div class="q-text">¿Cómo afecta la combinación de ambos factores al aprendizaje de Sofía?</div>
+        <div class="q-sub">Piensa en el aula, el lenguaje y la concentración 🤔</div>
+      </div>
+      <button class="reveal-btn" onclick="goTo(6)">Ver respuesta 👀</button>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 7: RESPUESTA 3 ===== -->
+  <div class="slide" id="slide-7">
+    <div class="a-wrapper">
+      <span class="a-badge">✅ Respuesta 3 — El Impacto</span>
+      <div class="a-content">
+        <div class="a-title">⚡ Factores combinados = doble dificultad</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,14px);margin-bottom:clamp(10px,2vw,16px);">
+          <div style="background:#FFF3E0;border-radius:14px;padding:clamp(10px,1.5vw,15px);border-left:5px solid #FF9800;">
+            <div style="font-family:'Fredoka One',cursive;font-size:clamp(.9rem,2vw,1.1rem);color:#E65100;margin-bottom:5px;">🎧 Audición + ruido del aula</div>
+            <p style="font-size:clamp(.73rem,1.5vw,.86rem);color:#37474F;line-height:1.5;">Pierde palabras, instrucciones y explicaciones <strong>sin darse cuenta</strong>. No entiende todo lo que la profesora dice.</p>
+          </div>
+          <div style="background:#EDE7F6;border-radius:14px;padding:clamp(10px,1.5vw,15px);border-left:5px solid #7C4DFF;">
+            <div style="font-family:'Fredoka One',cursive;font-size:clamp(.9rem,2vw,1.1rem);color:#4527A0;margin-bottom:5px;">😴 Sueño irregular + memoria</div>
+            <p style="font-size:clamp(.73rem,1.5vw,.86rem);color:#37474F;line-height:1.5;">Sin descanso, el cerebro <strong>no guarda ni procesa</strong> nueva información. Llega cansada y con menos recursos.</p>
+          </div>
+        </div>
+        <div class="pills">
+          <div class="pill">📉 Menor comprensión</div>
+          <div class="pill">🗣️ Retraso en lenguaje</div>
+          <div class="pill">😰 Estrés y frustración</div>
+          <div class="pill">🧠 Menos memoria</div>
+          <div class="pill">🔀 Respuestas inconsistentes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 8: PREGUNTA 4 ===== -->
+  <div class="slide" id="slide-8">
+    <div class="q-wrapper">
+      <span class="q-badge">❓ Pregunta 4 de 4</span>
+      <div class="q-box">
+        <span class="q-icon">💡</span>
+        <div class="q-text">¿Qué puede hacer la profesora para apoyar a Sofía mañana mismo?</div>
+        <div class="q-sub">¿Qué adaptaciones son posibles en el aula? 🤔</div>
+      </div>
+      <button class="reveal-btn" onclick="goTo(8)">Ver respuesta 👀</button>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 9: RESPUESTA 4 ===== -->
+  <div class="slide" id="slide-9">
+    <div class="a-wrapper">
+      <span class="a-badge">✅ Respuesta 4 — Estrategias</span>
+      <div class="a-content">
+        <div class="a-title">💡 3 Adaptaciones para aplicar ya</div>
+        <div class="strat-list">
+          <div class="strat">
+            <div class="strat-num">①</div>
+            <div>
+              <strong>🪑 Ubicación estratégica + apoyo visual</strong>
+              <p>Primera fila, cerca de la profesora, lejos del ruido. Siempre pizarrón + imagen + gesto junto a las instrucciones orales.</p>
+            </div>
+          </div>
+          <div class="strat">
+            <div class="strat-num">②</div>
+            <div>
+              <strong>🗣️ Hablar claro, despacio y de frente</strong>
+              <p>Contacto visual al hablar, articular con claridad, verificar comprensión. Reducir ruido durante instrucciones clave.</p>
+            </div>
+          </div>
+          <div class="strat">
+            <div class="strat-num">③</div>
+            <div>
+              <strong>💬 Derivación y comunicación con la familia</strong>
+              <p>Gestionar evaluación auditiva formal. Coordinar con los padres rutinas de sueño más estables para Sofía.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 10: CONCLUSIÓN ===== -->
+  <div class="slide" id="slide-10">
+    <div class="conclusion">
+      <div style="font-size:clamp(2.5rem,7vw,4.5rem);margin-bottom:10px;">🌟🧬🏫</div>
+      <h2>La Gran Conclusión</h2>
+      <p>Sofía no es "desobediente" ni "despistada". Su biología heredada y su entorno cotidiano se combinan para dificultar su aprendizaje.</p>
+      <p style="font-size:clamp(.78rem,1.8vw,.95rem);">No podemos cambiar los genes de un estudiante, pero <strong style="color:#81D4FA">SÍ podemos transformar el ambiente del aula</strong> para que cada cerebro tenga las mejores condiciones para aprender. 💪</p>
+      <div class="c-tags">
+        <span class="c-tag">🧬 Genotipo influye</span>
+        <span class="c-tag">🏠 Entorno también</span>
+        <span class="c-tag">👩‍🏫 El docente marca la diferencia</span>
+        <span class="c-tag">❤️ Ver al estudiante completo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div id="nav">
+    <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" disabled>◀ Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn primary" id="btn-next" onclick="navigate(1)">Siguiente ▶</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 10;
+let current = 0;
+
+// Stars
+const app = document.getElementById('app');
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*70}vh;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;width:${4+Math.random()*5}px;height:${4+Math.random()*5}px;`;
+  app.appendChild(s);
+}
+
+// Floaters
+['⭐','🌈','📚','🎈','✏️','🎀','🌸','🎶','💫','🍀','🦋'].forEach((e,i) => {
+  const f = document.createElement('div');
+  f.className = 'floater';
+  f.textContent = e;
+  f.style.cssText = `left:${5+i*9}vw;bottom:-60px;font-size:clamp(1.2rem,2.5vw,2rem);animation-duration:${9+Math.random()*10}s;animation-delay:${Math.random()*13}s;`;
+  app.appendChild(f);
+});
+
+function buildDots() {
+  const c = document.getElementById('dots');
+  c.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === current ? ' active' : '');
+    d.onclick = () => goTo(i);
+    c.appendChild(d);
+  }
+}
+
+function updateUI() {
+  document.querySelectorAll('.slide').forEach((s,i) => s.classList.toggle('active', i === current));
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === TOTAL - 1;
+  document.getElementById('progress-bar').style.width = ((current+1)/TOTAL*100) + '%';
+  document.getElementById('slide-counter').textContent = (current+1) + ' / ' + TOTAL;
+  buildDots();
+}
+
+function navigate(dir) { const n = current+dir; if(n>=0&&n<TOTAL) goTo(n); }
+function goTo(i) { current=i; updateUI(); }
+
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();navigate(1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1);}
+});
+
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)navigate(d<0?1:-1);},{passive:true});
+
+updateUI();
+</script>
+</body>
+</html>
